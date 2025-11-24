@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bağış Yap - Hayırsever Platformu</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>💝 Hayırsever</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Ana Sayfa</a></li>
+                    <li><a href="#about">Hakkımızda</a></li>
+                    <li><a href="#donate">Bağış Yap</a></li>
+                    <li><a href="#contact">İletişim</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Bir Yardım Eli Uzatın</h2>
+                    <p>Her bağış, bir hayatı değiştirebilir. Sizin desteğiniz, ihtiyaç sahiplerine umut olur.</p>
+                    <a href="#donate" class="btn-primary">Hemen Bağış Yap</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <h2>Hakkımızda</h2>
+                <div class="about-content">
+                    <div class="about-card">
+                        <div class="icon">🎯</div>
+                        <h3>Misyonumuz</h3>
+                        <p>İhtiyaç sahiplerine ulaşmak ve onların hayatlarına dokunmak için çalışıyoruz.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="icon">🤝</div>
+                        <h3>Vizyonumuz</h3>
+                        <p>Daha adil ve paylaşımcı bir toplum oluşturmak için köprü görevi görüyoruz.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="icon">💚</div>
+                        <h3>Değerlerimiz</h3>
+                        <p>Şeffaflık, güven ve yardımseverlik temel değerlerimizdir.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="stats">
+            <div class="container">
+                <div class="stat-item">
+                    <h3>50,000+</h3>
+                    <p>Bağışçı</p>
+                </div>
+                <div class="stat-item">
+                    <h3>1M+</h3>
+                    <p>Toplam Bağış</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100+</h3>
+                    <p>Proje</p>
+                </div>
+                <div class="stat-item">
+                    <h3>25+</h3>
+                    <p>Ülke</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donation Section -->
+        <section id="donate" class="donation">
+            <div class="container">
+                <h2>Bağış Yapın</h2>
+                <p class="section-description">Bağışınızla hayata dokunun. Her miktar önemlidir.</p>
+
+                <div class="donation-form-wrapper">
+                    <form id="donationForm" class="donation-form">
+                        <!-- Amount Selection -->
+                        <div class="form-group">
+                            <label>Bağış Miktarı</label>
+                            <div class="amount-buttons">
+                                <button type="button" class="amount-btn" data-amount="50">50 ₺</button>
+                                <button type="button" class="amount-btn" data-amount="100">100 ₺</button>
+                                <button type="button" class="amount-btn" data-amount="250">250 ₺</button>
+                                <button type="button" class="amount-btn" data-amount="500">500 ₺</button>
+                                <button type="button" class="amount-btn" data-amount="1000">1000 ₺</button>
+                            </div>
+                            <input type="number" id="customAmount" class="custom-amount" placeholder="Veya özel miktar girin" min="1">
+                        </div>
+
+                        <!-- Donation Type -->
+                        <div class="form-group">
+                            <label>Bağış Türü</label>
+                            <div class="donation-type">
+                                <label class="radio-label">
+                                    <input type="radio" name="donationType" value="once" checked>
+                                    <span>Tek Seferlik</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="donationType" value="monthly">
+                                    <span>Aylık</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Personal Information -->
+                        <div class="form-group">
+                            <label for="fullName">Ad Soyad *</label>
+                            <input type="text" id="fullName" required placeholder="Adınız ve Soyadınız">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">E-posta *</label>
+                            <input type="email" id="email" required placeholder="ornek@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Telefon</label>
+                            <input type="tel" id="phone" placeholder="0 (5XX) XXX XX XX">
+                        </div>
+
+                        <!-- Message -->
+                        <div class="form-group">
+                            <label for="message">Mesajınız (İsteğe Bağlı)</label>
+                            <textarea id="message" rows="4" placeholder="Bağışınızla ilgili bir mesaj bırakmak ister misiniz?"></textarea>
+                        </div>
+
+                        <!-- Anonymous Donation -->
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="anonymous">
+                                <span>Anonim olarak bağış yapmak istiyorum</span>
+                            </label>
+                        </div>
+
+                        <!-- Terms and Conditions -->
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="terms" required>
+                                <span>Kullanım koşullarını ve gizlilik politikasını kabul ediyorum *</span>
+                            </label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn-submit">Bağış Yap</button>
+                    </form>
+
+                    <!-- Info Box -->
+                    <div class="info-box">
+                        <h3>Güvenli Bağış</h3>
+                        <p>🔒 Tüm ödemeler SSL ile korunmaktadır.</p>
+                        <p>✓ Bağışlarınız vergi indiriminden yararlanır.</p>
+                        <p>📧 Her bağış için e-posta onayı alırsınız.</p>
+                        <p>💳 Kredi kartı, banka havalesi ve diğer ödeme yöntemlerini kabul ediyoruz.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects">
+            <div class="container">
+                <h2>Aktif Projelerimiz</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <img src="https://via.placeholder.com/400x250/4CAF50/ffffff?text=Eğitim+Projesi" alt="Eğitim Projesi">
+                        <div class="project-content">
+                            <h3>Eğitim Desteği</h3>
+                            <p>Eğitim imkanlarından yoksun çocuklara destek oluyoruz.</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 75%"></div>
+                            </div>
+                            <p class="progress-text">75% tamamlandı</p>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="https://via.placeholder.com/400x250/2196F3/ffffff?text=Sağlık+Projesi" alt="Sağlık Projesi">
+                        <div class="project-content">
+                            <h3>Sağlık Yardımı</h3>
+                            <p>İhtiyaç sahibi ailelere sağlık desteği sağlıyoruz.</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 60%"></div>
+                            </div>
+                            <p class="progress-text">60% tamamlandı</p>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="https://via.placeholder.com/400x250/FF9800/ffffff?text=Gıda+Yardımı" alt="Gıda Yardımı">
+                        <div class="project-content">
+                            <h3>Gıda Desteği</h3>
+                            <p>Açlıkla mücadele eden ailelere gıda kolisi ulaştırıyoruz.</p>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 85%"></div>
+                            </div>
+                            <p class="progress-text">85% tamamlandı</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>İletişim</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span class="icon">📍</span>
+                            <div>
+                                <h4>Adres</h4>
+                                <p>İstanbul, Türkiye</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="icon">📧</span>
+                            <div>
+                                <h4>E-posta</h4>
+                                <p>iletisim@hayirsever.org</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="icon">📞</span>
+                            <div>
+                                <h4>Telefon</h4>
+                                <p>+90 (212) 555 00 00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Hayırsever Platformu. Tüm hakları saklıdır.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook">📘</a>
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="Instagram">📷</a>
+                <a href="#" aria-label="LinkedIn">💼</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="success-icon">✓</div>
+            <h2>Teşekkür Ederiz!</h2>
+            <p>Bağışınız başarıyla alındı. Desteğiniz için minnettarız.</p>
+            <p>Onay e-postası kısa süre içinde adresinize gönderilecektir.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
