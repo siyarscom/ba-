@@ -3,210 +3,909 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bağış Yap - Hayırsever Platformu</title>
+    <title>Hayır Eli - Modern Bağış Platformu</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://js.stripe.com/v3/"></script>
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <div class="container">
-                <div class="logo">
-                    <h1>💝 Hayırsever</h1>
-                </div>
-                <ul class="nav-menu">
-                    <li><a href="#home">Ana Sayfa</a></li>
-                    <li><a href="#about">Hakkımızda</a></li>
-                    <li><a href="#donate">Bağış Yap</a></li>
-                    <li><a href="#contact">İletişim</a></li>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader">
+            <div class="heart-loader"></div>
+            <p>Hayır Eli</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <span class="logo-icon">🤲</span>
+                    <span class="logo-text">Hayır<span>Eli</span></span>
+                </a>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link active">Ana Sayfa</a></li>
+                    <li><a href="#campaigns" class="nav-link">Kampanyalar</a></li>
+                    <li><a href="#projects" class="nav-link">Projeler</a></li>
+                    <li><a href="#about" class="nav-link">Hakkımızda</a></li>
+                    <li><a href="#faq" class="nav-link">SSS</a></li>
+                    <li><a href="#contact" class="nav-link">İletişim</a></li>
                 </ul>
-            </div>
-        </nav>
+
+                <div class="nav-actions">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Tema değiştir">
+                        <span class="sun-icon">☀️</span>
+                        <span class="moon-icon">🌙</span>
+                    </button>
+                    <a href="#donate" class="btn btn-primary nav-donate-btn">
+                        <span class="btn-icon">💝</span>
+                        Bağış Yap
+                    </a>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menü">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </nav>
+        </div>
     </header>
 
     <main>
         <!-- Hero Section -->
         <section id="home" class="hero">
+            <div class="hero-bg">
+                <div class="hero-gradient"></div>
+                <div class="hero-particles" id="particles"></div>
+            </div>
             <div class="container">
                 <div class="hero-content">
-                    <h2>Bir Yardım Eli Uzatın</h2>
-                    <p>Her bağış, bir hayatı değiştirebilir. Sizin desteğiniz, ihtiyaç sahiplerine umut olur.</p>
-                    <a href="#donate" class="btn-primary">Hemen Bağış Yap</a>
+                    <div class="hero-badge animate-fade-in">
+                        <span class="badge-icon">✨</span>
+                        <span>Türkiye'nin En Güvenilir Bağış Platformu</span>
+                    </div>
+                    <h1 class="hero-title animate-fade-in-up">
+                        Bir <span class="text-gradient">Hayat</span> Değiştirin,
+                        <br>Umut <span class="text-gradient">Olun</span>
+                    </h1>
+                    <p class="hero-description animate-fade-in-up">
+                        Her bağış, bir çocuğun gülümsemesi, bir ailenin sıcak yemeği,
+                        bir öğrencinin geleceğidir. Sizin desteğinizle dünyayı daha güzel bir yer yapıyoruz.
+                    </p>
+                    <div class="hero-buttons animate-fade-in-up">
+                        <a href="#donate" class="btn btn-primary btn-lg">
+                            <span class="btn-icon">💖</span>
+                            Hemen Bağış Yap
+                        </a>
+                        <a href="#projects" class="btn btn-outline btn-lg">
+                            <span class="btn-icon">📋</span>
+                            Projeleri İncele
+                        </a>
+                    </div>
+                    <div class="hero-stats animate-fade-in-up">
+                        <div class="hero-stat">
+                            <span class="stat-number" data-count="150000">0</span>
+                            <span class="stat-label">Bağışçı</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="stat-number" data-count="5000000">0</span>
+                            <span class="stat-prefix">₺</span>
+                            <span class="stat-label">Toplanan Bağış</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="stat-number" data-count="250">0</span>
+                            <span class="stat-label">Tamamlanan Proje</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual animate-fade-in">
+                    <div class="hero-card hero-card-1">
+                        <div class="card-icon">🎓</div>
+                        <div class="card-info">
+                            <span class="card-amount">+2,500</span>
+                            <span class="card-text">Öğrenciye Burs</span>
+                        </div>
+                    </div>
+                    <div class="hero-card hero-card-2">
+                        <div class="card-icon">🏠</div>
+                        <div class="card-info">
+                            <span class="card-amount">+500</span>
+                            <span class="card-text">Aileye Sıcak Yuva</span>
+                        </div>
+                    </div>
+                    <div class="hero-card hero-card-3">
+                        <div class="card-icon">💊</div>
+                        <div class="card-info">
+                            <span class="card-amount">+10,000</span>
+                            <span class="card-text">Sağlık Desteği</span>
+                        </div>
+                    </div>
+                    <div class="hero-image-wrapper">
+                        <div class="hero-circle hero-circle-1"></div>
+                        <div class="hero-circle hero-circle-2"></div>
+                        <div class="hero-circle hero-circle-3"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-scroll">
+                <a href="#campaigns" class="scroll-indicator">
+                    <span class="scroll-text">Keşfet</span>
+                    <span class="scroll-icon">↓</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Trust Badges -->
+        <section class="trust-section">
+            <div class="container">
+                <div class="trust-badges">
+                    <div class="trust-badge">
+                        <span class="badge-icon">🔒</span>
+                        <span class="badge-text">256-bit SSL Güvenlik</span>
+                    </div>
+                    <div class="trust-badge">
+                        <span class="badge-icon">✅</span>
+                        <span class="badge-text">Resmi Dernek Statüsü</span>
+                    </div>
+                    <div class="trust-badge">
+                        <span class="badge-icon">📊</span>
+                        <span class="badge-text">%100 Şeffaf Raporlama</span>
+                    </div>
+                    <div class="trust-badge">
+                        <span class="badge-icon">💳</span>
+                        <span class="badge-text">Stripe ile Güvenli Ödeme</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- About Section -->
-        <section id="about" class="about">
+        <!-- Active Campaigns Slider -->
+        <section id="campaigns" class="campaigns-section">
             <div class="container">
-                <h2>Hakkımızda</h2>
-                <div class="about-content">
-                    <div class="about-card">
-                        <div class="icon">🎯</div>
-                        <h3>Misyonumuz</h3>
-                        <p>İhtiyaç sahiplerine ulaşmak ve onların hayatlarına dokunmak için çalışıyoruz.</p>
-                    </div>
-                    <div class="about-card">
-                        <div class="icon">🤝</div>
-                        <h3>Vizyonumuz</h3>
-                        <p>Daha adil ve paylaşımcı bir toplum oluşturmak için köprü görevi görüyoruz.</p>
-                    </div>
-                    <div class="about-card">
-                        <div class="icon">💚</div>
-                        <h3>Değerlerimiz</h3>
-                        <p>Şeffaflık, güven ve yardımseverlik temel değerlerimizdir.</p>
-                    </div>
+                <div class="section-header">
+                    <span class="section-badge">Acil Yardım</span>
+                    <h2 class="section-title">Aktif Kampanyalar</h2>
+                    <p class="section-description">Şu anda devam eden ve acil destek bekleyen kampanyalarımız</p>
                 </div>
-            </div>
-        </section>
 
-        <!-- Statistics Section -->
-        <section class="stats">
-            <div class="container">
-                <div class="stat-item">
-                    <h3>50,000+</h3>
-                    <p>Bağışçı</p>
-                </div>
-                <div class="stat-item">
-                    <h3>1M+</h3>
-                    <p>Toplam Bağış</p>
-                </div>
-                <div class="stat-item">
-                    <h3>100+</h3>
-                    <p>Proje</p>
-                </div>
-                <div class="stat-item">
-                    <h3>25+</h3>
-                    <p>Ülke</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Donation Section -->
-        <section id="donate" class="donation">
-            <div class="container">
-                <h2>Bağış Yapın</h2>
-                <p class="section-description">Bağışınızla hayata dokunun. Her miktar önemlidir.</p>
-
-                <div class="donation-form-wrapper">
-                    <form id="donationForm" class="donation-form">
-                        <!-- Amount Selection -->
-                        <div class="form-group">
-                            <label>Bağış Miktarı</label>
-                            <div class="amount-buttons">
-                                <button type="button" class="amount-btn" data-amount="50">50 ₺</button>
-                                <button type="button" class="amount-btn" data-amount="100">100 ₺</button>
-                                <button type="button" class="amount-btn" data-amount="250">250 ₺</button>
-                                <button type="button" class="amount-btn" data-amount="500">500 ₺</button>
-                                <button type="button" class="amount-btn" data-amount="1000">1000 ₺</button>
+                <div class="campaigns-slider" id="campaignsSlider">
+                    <div class="slider-wrapper">
+                        <!-- Campaign 1 -->
+                        <div class="campaign-slide">
+                            <div class="campaign-card urgent">
+                                <div class="campaign-badge">🔥 Acil</div>
+                                <div class="campaign-image">
+                                    <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&h=500&fit=crop" alt="Eğitim Kampanyası">
+                                    <div class="campaign-overlay">
+                                        <span class="campaign-category">Eğitim</span>
+                                    </div>
+                                </div>
+                                <div class="campaign-content">
+                                    <h3 class="campaign-title">1000 Çocuğa Okul Malzemesi</h3>
+                                    <p class="campaign-description">Okula başlayacak maddi durumu yetersiz çocuklarımıza okul çantası ve kırtasiye desteği.</p>
+                                    <div class="campaign-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 78%"></div>
+                                        </div>
+                                        <div class="progress-info">
+                                            <span class="progress-amount">₺78,000 / ₺100,000</span>
+                                            <span class="progress-percent">78%</span>
+                                        </div>
+                                    </div>
+                                    <div class="campaign-meta">
+                                        <div class="meta-item">
+                                            <span class="meta-icon">👥</span>
+                                            <span>1,234 Bağışçı</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <span class="meta-icon">⏰</span>
+                                            <span>15 Gün Kaldı</span>
+                                        </div>
+                                    </div>
+                                    <a href="#donate" class="btn btn-primary btn-block" data-campaign="egitim">Bağış Yap</a>
+                                </div>
                             </div>
-                            <input type="number" id="customAmount" class="custom-amount" placeholder="Veya özel miktar girin" min="1">
                         </div>
 
-                        <!-- Donation Type -->
-                        <div class="form-group">
-                            <label>Bağış Türü</label>
-                            <div class="donation-type">
-                                <label class="radio-label">
-                                    <input type="radio" name="donationType" value="once" checked>
-                                    <span>Tek Seferlik</span>
-                                </label>
-                                <label class="radio-label">
-                                    <input type="radio" name="donationType" value="monthly">
-                                    <span>Aylık</span>
-                                </label>
+                        <!-- Campaign 2 -->
+                        <div class="campaign-slide">
+                            <div class="campaign-card">
+                                <div class="campaign-image">
+                                    <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800&h=500&fit=crop" alt="Gıda Kampanyası">
+                                    <div class="campaign-overlay">
+                                        <span class="campaign-category">Gıda</span>
+                                    </div>
+                                </div>
+                                <div class="campaign-content">
+                                    <h3 class="campaign-title">Ramazan Gıda Kolisi</h3>
+                                    <p class="campaign-description">İhtiyaç sahibi ailelere Ramazan ayı boyunca gıda kolisi ulaştırıyoruz.</p>
+                                    <div class="campaign-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 65%"></div>
+                                        </div>
+                                        <div class="progress-info">
+                                            <span class="progress-amount">₺325,000 / ₺500,000</span>
+                                            <span class="progress-percent">65%</span>
+                                        </div>
+                                    </div>
+                                    <div class="campaign-meta">
+                                        <div class="meta-item">
+                                            <span class="meta-icon">👥</span>
+                                            <span>2,567 Bağışçı</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <span class="meta-icon">⏰</span>
+                                            <span>30 Gün Kaldı</span>
+                                        </div>
+                                    </div>
+                                    <a href="#donate" class="btn btn-primary btn-block" data-campaign="gida">Bağış Yap</a>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Personal Information -->
-                        <div class="form-group">
-                            <label for="fullName">Ad Soyad *</label>
-                            <input type="text" id="fullName" required placeholder="Adınız ve Soyadınız">
+                        <!-- Campaign 3 -->
+                        <div class="campaign-slide">
+                            <div class="campaign-card">
+                                <div class="campaign-image">
+                                    <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=800&h=500&fit=crop" alt="Sağlık Kampanyası">
+                                    <div class="campaign-overlay">
+                                        <span class="campaign-category">Sağlık</span>
+                                    </div>
+                                </div>
+                                <div class="campaign-content">
+                                    <h3 class="campaign-title">Ameliyat Bekleyen Çocuklar</h3>
+                                    <p class="campaign-description">Tedavi masraflarını karşılayamayan ailelerin çocuklarına sağlık desteği.</p>
+                                    <div class="campaign-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 45%"></div>
+                                        </div>
+                                        <div class="progress-info">
+                                            <span class="progress-amount">₺225,000 / ₺500,000</span>
+                                            <span class="progress-percent">45%</span>
+                                        </div>
+                                    </div>
+                                    <div class="campaign-meta">
+                                        <div class="meta-item">
+                                            <span class="meta-icon">👥</span>
+                                            <span>890 Bağışçı</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <span class="meta-icon">⏰</span>
+                                            <span>45 Gün Kaldı</span>
+                                        </div>
+                                    </div>
+                                    <a href="#donate" class="btn btn-primary btn-block" data-campaign="saglik">Bağış Yap</a>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="email">E-posta *</label>
-                            <input type="email" id="email" required placeholder="ornek@email.com">
+                        <!-- Campaign 4 -->
+                        <div class="campaign-slide">
+                            <div class="campaign-card">
+                                <div class="campaign-image">
+                                    <img src="https://images.unsplash.com/photo-1541544537156-7627a7a4aa1c?w=800&h=500&fit=crop" alt="Su Kuyusu">
+                                    <div class="campaign-overlay">
+                                        <span class="campaign-category">Su Kuyusu</span>
+                                    </div>
+                                </div>
+                                <div class="campaign-content">
+                                    <h3 class="campaign-title">Afrika'ya Su Kuyusu</h3>
+                                    <p class="campaign-description">Temiz suya erişimi olmayan köylere kalıcı su kuyusu açıyoruz.</p>
+                                    <div class="campaign-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 90%"></div>
+                                        </div>
+                                        <div class="progress-info">
+                                            <span class="progress-amount">₺180,000 / ₺200,000</span>
+                                            <span class="progress-percent">90%</span>
+                                        </div>
+                                    </div>
+                                    <div class="campaign-meta">
+                                        <div class="meta-item">
+                                            <span class="meta-icon">👥</span>
+                                            <span>3,456 Bağışçı</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <span class="meta-icon">⏰</span>
+                                            <span>7 Gün Kaldı</span>
+                                        </div>
+                                    </div>
+                                    <a href="#donate" class="btn btn-primary btn-block" data-campaign="sukuyusu">Bağış Yap</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slider Navigation -->
+                    <button class="slider-btn slider-btn-prev" id="sliderPrev" aria-label="Önceki">
+                        <span>←</span>
+                    </button>
+                    <button class="slider-btn slider-btn-next" id="sliderNext" aria-label="Sonraki">
+                        <span>→</span>
+                    </button>
+
+                    <!-- Slider Dots -->
+                    <div class="slider-dots" id="sliderDots"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Donation Section -->
+        <section id="donate" class="donation-section">
+            <div class="container">
+                <div class="donation-wrapper">
+                    <div class="donation-info">
+                        <span class="section-badge">Güvenli Ödeme</span>
+                        <h2 class="section-title">Hemen Bağış Yapın</h2>
+                        <p class="section-description">
+                            Stripe altyapısı ile %100 güvenli ödeme. Kredi kartı bilgileriniz
+                            256-bit SSL şifreleme ile korunmaktadır.
+                        </p>
+
+                        <div class="donation-features">
+                            <div class="feature-item">
+                                <span class="feature-icon">🔒</span>
+                                <div class="feature-content">
+                                    <h4>Güvenli Ödeme</h4>
+                                    <p>PCI DSS uyumlu, Stripe altyapısı</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">📧</span>
+                                <div class="feature-content">
+                                    <h4>Anında Onay</h4>
+                                    <p>E-posta ile bağış makbuzu</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">🔄</span>
+                                <div class="feature-content">
+                                    <h4>Düzenli Bağış</h4>
+                                    <p>Aylık otomatik bağış seçeneği</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">📊</span>
+                                <div class="feature-content">
+                                    <h4>Şeffaf Raporlama</h4>
+                                    <p>Bağışınızın nereye gittiğini görün</p>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="phone">Telefon</label>
-                            <input type="tel" id="phone" placeholder="0 (5XX) XXX XX XX">
+                        <div class="payment-methods">
+                            <p class="payment-label">Desteklenen Ödeme Yöntemleri</p>
+                            <div class="payment-icons">
+                                <div class="payment-icon" title="Visa">
+                                    <svg viewBox="0 0 50 50" fill="currentColor"><path d="M21.5 34h-4l2.5-15h4l-2.5 15zm17-15l-4.2 10.3-.5-2.4-1.5-7.5s-.2-.4-.6-.4h-5.4l-.1.3s1.3.3 2.9.8l3.6 10.9h4.2l6.4-12h-4.8zm-7.5 9.8l2-5.2.7 3.2 1.2 2h-3.9zm-10.8-9.8l-3.8 10.3-.4-2-.1-.4-.1-.4-.1-.3-.1-.3-.1-.3-.1-.3-.1-.3-.1-.2-.1-.2-.1-.2-.1-.2-.1-.2-.1-.2-.1-.2-.1-.1-.1-.1-.1-.1-.1-.1-.1-.1-.1-.1-.1-.1-.1-.1-.1-.1-.1-.1-.1-.1h-.1l-.1-.1h-.2l-.1-.1h-.3l-.1-.1h-3.3l-.1.3s1.3.3 2.8.8l4 10.9h4.2l6.4-12h-4.8z"/></svg>
+                                </div>
+                                <div class="payment-icon" title="Mastercard">
+                                    <svg viewBox="0 0 50 50" fill="currentColor"><circle cx="19" cy="25" r="10" opacity="0.8"/><circle cx="31" cy="25" r="10" opacity="0.8"/></svg>
+                                </div>
+                                <div class="payment-icon" title="American Express">
+                                    <svg viewBox="0 0 50 50" fill="currentColor"><rect x="10" y="15" width="30" height="20" rx="3"/><text x="25" y="27" font-size="8" text-anchor="middle" fill="white">AMEX</text></svg>
+                                </div>
+                                <div class="payment-icon stripe-badge" title="Powered by Stripe">
+                                    <span>stripe</span>
+                                </div>
+                            </div>
                         </div>
+                    </div>
 
-                        <!-- Message -->
-                        <div class="form-group">
-                            <label for="message">Mesajınız (İsteğe Bağlı)</label>
-                            <textarea id="message" rows="4" placeholder="Bağışınızla ilgili bir mesaj bırakmak ister misiniz?"></textarea>
-                        </div>
+                    <div class="donation-form-wrapper">
+                        <form id="donationForm" class="donation-form">
+                            <!-- Campaign Selection -->
+                            <div class="form-group">
+                                <label class="form-label">Bağış Alanı Seçin</label>
+                                <div class="campaign-select">
+                                    <label class="campaign-option">
+                                        <input type="radio" name="campaign" value="genel" checked>
+                                        <span class="option-content">
+                                            <span class="option-icon">🌟</span>
+                                            <span class="option-text">Genel Bağış</span>
+                                        </span>
+                                    </label>
+                                    <label class="campaign-option">
+                                        <input type="radio" name="campaign" value="egitim">
+                                        <span class="option-content">
+                                            <span class="option-icon">🎓</span>
+                                            <span class="option-text">Eğitim</span>
+                                        </span>
+                                    </label>
+                                    <label class="campaign-option">
+                                        <input type="radio" name="campaign" value="gida">
+                                        <span class="option-content">
+                                            <span class="option-icon">🍞</span>
+                                            <span class="option-text">Gıda</span>
+                                        </span>
+                                    </label>
+                                    <label class="campaign-option">
+                                        <input type="radio" name="campaign" value="saglik">
+                                        <span class="option-content">
+                                            <span class="option-icon">💊</span>
+                                            <span class="option-text">Sağlık</span>
+                                        </span>
+                                    </label>
+                                    <label class="campaign-option">
+                                        <input type="radio" name="campaign" value="sukuyusu">
+                                        <span class="option-content">
+                                            <span class="option-icon">💧</span>
+                                            <span class="option-text">Su Kuyusu</span>
+                                        </span>
+                                    </label>
+                                    <label class="campaign-option">
+                                        <input type="radio" name="campaign" value="kurban">
+                                        <span class="option-content">
+                                            <span class="option-icon">🐑</span>
+                                            <span class="option-text">Kurban</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
 
-                        <!-- Anonymous Donation -->
-                        <div class="form-group">
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="anonymous">
-                                <span>Anonim olarak bağış yapmak istiyorum</span>
-                            </label>
-                        </div>
+                            <!-- Amount Selection -->
+                            <div class="form-group">
+                                <label class="form-label">Bağış Miktarı</label>
+                                <div class="amount-grid">
+                                    <button type="button" class="amount-btn" data-amount="50">₺50</button>
+                                    <button type="button" class="amount-btn" data-amount="100">₺100</button>
+                                    <button type="button" class="amount-btn active" data-amount="250">₺250</button>
+                                    <button type="button" class="amount-btn" data-amount="500">₺500</button>
+                                    <button type="button" class="amount-btn" data-amount="1000">₺1,000</button>
+                                    <button type="button" class="amount-btn" data-amount="2500">₺2,500</button>
+                                </div>
+                                <div class="custom-amount-wrapper">
+                                    <span class="currency-symbol">₺</span>
+                                    <input type="number" id="customAmount" class="custom-amount-input" placeholder="Özel miktar girin" min="10">
+                                </div>
+                            </div>
 
-                        <!-- Terms and Conditions -->
-                        <div class="form-group">
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="terms" required>
-                                <span>Kullanım koşullarını ve gizlilik politikasını kabul ediyorum *</span>
-                            </label>
-                        </div>
+                            <!-- Donation Type -->
+                            <div class="form-group">
+                                <label class="form-label">Bağış Türü</label>
+                                <div class="donation-type-toggle">
+                                    <input type="radio" name="donationType" id="oneTime" value="once" checked>
+                                    <label for="oneTime" class="toggle-option">
+                                        <span class="toggle-icon">💝</span>
+                                        <span>Tek Seferlik</span>
+                                    </label>
+                                    <input type="radio" name="donationType" id="monthly" value="monthly">
+                                    <label for="monthly" class="toggle-option">
+                                        <span class="toggle-icon">🔄</span>
+                                        <span>Aylık Düzenli</span>
+                                    </label>
+                                    <div class="toggle-slider"></div>
+                                </div>
+                            </div>
 
-                        <!-- Submit Button -->
-                        <button type="submit" class="btn-submit">Bağış Yap</button>
-                    </form>
+                            <!-- Personal Info -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="fullName">Ad Soyad *</label>
+                                    <input type="text" id="fullName" class="form-input" placeholder="Adınız Soyadınız" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="email">E-posta *</label>
+                                    <input type="email" id="email" class="form-input" placeholder="ornek@email.com" required>
+                                </div>
+                            </div>
 
-                    <!-- Info Box -->
-                    <div class="info-box">
-                        <h3>Güvenli Bağış</h3>
-                        <p>🔒 Tüm ödemeler SSL ile korunmaktadır.</p>
-                        <p>✓ Bağışlarınız vergi indiriminden yararlanır.</p>
-                        <p>📧 Her bağış için e-posta onayı alırsınız.</p>
-                        <p>💳 Kredi kartı, banka havalesi ve diğer ödeme yöntemlerini kabul ediyoruz.</p>
+                            <div class="form-group">
+                                <label class="form-label" for="phone">Telefon</label>
+                                <input type="tel" id="phone" class="form-input" placeholder="0 (5XX) XXX XX XX">
+                            </div>
+
+                            <!-- Card Element (Stripe) -->
+                            <div class="form-group">
+                                <label class="form-label">Kart Bilgileri *</label>
+                                <div id="card-element" class="stripe-card-element"></div>
+                                <div id="card-errors" class="card-errors" role="alert"></div>
+                            </div>
+
+                            <!-- Options -->
+                            <div class="form-options">
+                                <label class="checkbox-wrapper">
+                                    <input type="checkbox" id="anonymous">
+                                    <span class="checkmark"></span>
+                                    <span>Anonim olarak bağış yap</span>
+                                </label>
+                                <label class="checkbox-wrapper">
+                                    <input type="checkbox" id="newsletter">
+                                    <span class="checkmark"></span>
+                                    <span>Kampanyalardan haberdar olmak istiyorum</span>
+                                </label>
+                                <label class="checkbox-wrapper">
+                                    <input type="checkbox" id="terms" required>
+                                    <span class="checkmark"></span>
+                                    <span><a href="#" class="link">Kullanım koşullarını</a> ve <a href="#" class="link">gizlilik politikasını</a> kabul ediyorum *</span>
+                                </label>
+                            </div>
+
+                            <!-- Submit -->
+                            <button type="submit" class="btn btn-primary btn-lg btn-block submit-btn" id="submitBtn">
+                                <span class="btn-text">Bağışı Tamamla</span>
+                                <span class="btn-amount">₺250</span>
+                                <span class="btn-loader"></span>
+                            </button>
+
+                            <p class="security-note">
+                                <span class="lock-icon">🔒</span>
+                                Ödemeniz Stripe tarafından güvenli şekilde işlenmektedir.
+                            </p>
+                        </form>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Projects Section -->
-        <section class="projects">
+        <section id="projects" class="projects-section">
             <div class="container">
-                <h2>Aktif Projelerimiz</h2>
+                <div class="section-header center">
+                    <span class="section-badge">Projelerimiz</span>
+                    <h2 class="section-title">Yardım Alanlarımız</h2>
+                    <p class="section-description">Farklı alanlarda ihtiyaç sahiplerine ulaşıyor, hayatlarına dokunuyoruz</p>
+                </div>
+
+                <div class="projects-filter">
+                    <button class="filter-btn active" data-filter="all">Tümü</button>
+                    <button class="filter-btn" data-filter="egitim">Eğitim</button>
+                    <button class="filter-btn" data-filter="saglik">Sağlık</button>
+                    <button class="filter-btn" data-filter="gida">Gıda</button>
+                    <button class="filter-btn" data-filter="insaat">İnşaat</button>
+                    <button class="filter-btn" data-filter="diger">Diğer</button>
+                </div>
+
                 <div class="projects-grid">
-                    <div class="project-card">
-                        <img src="https://via.placeholder.com/400x250/4CAF50/ffffff?text=Eğitim+Projesi" alt="Eğitim Projesi">
-                        <div class="project-content">
-                            <h3>Eğitim Desteği</h3>
-                            <p>Eğitim imkanlarından yoksun çocuklara destek oluyoruz.</p>
-                            <div class="progress-bar">
-                                <div class="progress" style="width: 75%"></div>
+                    <!-- Project 1 -->
+                    <div class="project-card" data-category="egitim">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&h=400&fit=crop" alt="Eğitim Bursu">
+                            <div class="project-overlay">
+                                <a href="#donate" class="btn btn-white">Bağış Yap</a>
                             </div>
-                            <p class="progress-text">75% tamamlandı</p>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Eğitim</span>
+                            <h3 class="project-title">Eğitim Bursu</h3>
+                            <p class="project-description">Maddi imkansızlık sebebiyle eğitimden yoksun kalan öğrencilere burs desteği</p>
+                            <div class="project-stats">
+                                <div class="stat">
+                                    <span class="stat-value">2,500+</span>
+                                    <span class="stat-label">Öğrenci</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value">₺1.2M</span>
+                                    <span class="stat-label">Burs</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="project-card">
-                        <img src="https://via.placeholder.com/400x250/2196F3/ffffff?text=Sağlık+Projesi" alt="Sağlık Projesi">
-                        <div class="project-content">
-                            <h3>Sağlık Yardımı</h3>
-                            <p>İhtiyaç sahibi ailelere sağlık desteği sağlıyoruz.</p>
-                            <div class="progress-bar">
-                                <div class="progress" style="width: 60%"></div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card" data-category="saglik">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=600&h=400&fit=crop" alt="Sağlık Desteği">
+                            <div class="project-overlay">
+                                <a href="#donate" class="btn btn-white">Bağış Yap</a>
                             </div>
-                            <p class="progress-text">60% tamamlandı</p>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Sağlık</span>
+                            <h3 class="project-title">Sağlık Desteği</h3>
+                            <p class="project-description">Tedavi masraflarını karşılayamayan hastalara tıbbi destek</p>
+                            <div class="project-stats">
+                                <div class="stat">
+                                    <span class="stat-value">500+</span>
+                                    <span class="stat-label">Hasta</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value">₺2.5M</span>
+                                    <span class="stat-label">Destek</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="project-card">
-                        <img src="https://via.placeholder.com/400x250/FF9800/ffffff?text=Gıda+Yardımı" alt="Gıda Yardımı">
-                        <div class="project-content">
-                            <h3>Gıda Desteği</h3>
-                            <p>Açlıkla mücadele eden ailelere gıda kolisi ulaştırıyoruz.</p>
-                            <div class="progress-bar">
-                                <div class="progress" style="width: 85%"></div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card" data-category="gida">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=600&h=400&fit=crop" alt="Gıda Yardımı">
+                            <div class="project-overlay">
+                                <a href="#donate" class="btn btn-white">Bağış Yap</a>
                             </div>
-                            <p class="progress-text">85% tamamlandı</p>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Gıda</span>
+                            <h3 class="project-title">Gıda Kolisi</h3>
+                            <p class="project-description">İhtiyaç sahibi ailelere düzenli gıda yardımı ve kumanya desteği</p>
+                            <div class="project-stats">
+                                <div class="stat">
+                                    <span class="stat-value">10,000+</span>
+                                    <span class="stat-label">Aile</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value">₺800K</span>
+                                    <span class="stat-label">Yardım</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="project-card" data-category="insaat">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop" alt="Cami İnşaatı">
+                            <div class="project-overlay">
+                                <a href="#donate" class="btn btn-white">Bağış Yap</a>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">İnşaat</span>
+                            <h3 class="project-title">Cami & Mescit</h3>
+                            <p class="project-description">İhtiyaç olan bölgelere cami ve mescit yapımı projeleri</p>
+                            <div class="project-stats">
+                                <div class="stat">
+                                    <span class="stat-value">25</span>
+                                    <span class="stat-label">Cami</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value">₺5M</span>
+                                    <span class="stat-label">Bütçe</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 -->
+                    <div class="project-card" data-category="diger">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1536856136534-bb679c52a9aa?w=600&h=400&fit=crop" alt="Su Kuyusu">
+                            <div class="project-overlay">
+                                <a href="#donate" class="btn btn-white">Bağış Yap</a>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Su Kuyusu</span>
+                            <h3 class="project-title">Su Kuyusu</h3>
+                            <p class="project-description">Afrika ve Asya'da susuz köylere temiz su kaynağı</p>
+                            <div class="project-stats">
+                                <div class="stat">
+                                    <span class="stat-value">150</span>
+                                    <span class="stat-label">Kuyu</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value">₺3M</span>
+                                    <span class="stat-label">Yatırım</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6 -->
+                    <div class="project-card" data-category="diger">
+                        <div class="project-image">
+                            <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=600&h=400&fit=crop" alt="Kurban">
+                            <div class="project-overlay">
+                                <a href="#donate" class="btn btn-white">Bağış Yap</a>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Kurban</span>
+                            <h3 class="project-title">Kurban Organizasyonu</h3>
+                            <p class="project-description">Yurt içi ve yurt dışında ihtiyaç sahiplerine kurban eti ulaştırma</p>
+                            <div class="project-stats">
+                                <div class="stat">
+                                    <span class="stat-value">5,000+</span>
+                                    <span class="stat-label">Hisse</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value">₺15M</span>
+                                    <span class="stat-label">Bağış</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-content">
+                        <span class="section-badge">Hakkımızda</span>
+                        <h2 class="section-title">10 Yıldır Hayata Dokunuyoruz</h2>
+                        <p class="about-text">
+                            Hayır Eli olarak 2014 yılından bu yana binlerce ihtiyaç sahibine ulaşıyor,
+                            umut dağıtıyoruz. Eğitimden sağlığa, gıdadan barınmaya kadar pek çok alanda
+                            projeler yürütüyoruz.
+                        </p>
+                        <p class="about-text">
+                            Şeffaflık ve güven ilkesiyle hareket ediyor, her bağışın hesabını
+                            bağışçılarımıza sunuyoruz. Amacımız, yardımlaşma kültürünü yaygınlaştırmak
+                            ve toplumsal dayanışmayı güçlendirmektir.
+                        </p>
+
+                        <div class="about-features">
+                            <div class="about-feature">
+                                <span class="feature-icon">✅</span>
+                                <span>Resmi Dernek Statüsü</span>
+                            </div>
+                            <div class="about-feature">
+                                <span class="feature-icon">📊</span>
+                                <span>Yıllık Faaliyet Raporu</span>
+                            </div>
+                            <div class="about-feature">
+                                <span class="feature-icon">🔍</span>
+                                <span>Bağımsız Denetim</span>
+                            </div>
+                            <div class="about-feature">
+                                <span class="feature-icon">🌍</span>
+                                <span>Global Yardım Ağı</span>
+                            </div>
+                        </div>
+
+                        <a href="#" class="btn btn-outline">
+                            <span>Faaliyet Raporlarını İncele</span>
+                            <span class="btn-icon">→</span>
+                        </a>
+                    </div>
+
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-number" data-count="10">0</div>
+                            <div class="stat-label">Yıllık Tecrübe</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🌍</div>
+                            <div class="stat-number" data-count="35">0</div>
+                            <div class="stat-label">Ülkede Faaliyet</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-number" data-count="150">0</div>
+                            <div class="stat-suffix">K+</div>
+                            <div class="stat-label">Gönüllü</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">❤️</div>
+                            <div class="stat-number" data-count="1">0</div>
+                            <div class="stat-suffix">M+</div>
+                            <div class="stat-label">Kişiye Ulaştık</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="section-badge">Yorumlar</span>
+                    <h2 class="section-title">Bağışçılarımızdan</h2>
+                </div>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="stars">★★★★★</div>
+                            <p>"Yıllardır düzenli bağış yapıyorum. Her zaman şeffaf bilgilendirme yapıyorlar, paramın nereye gittiğini biliyorum."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AY</div>
+                            <div class="author-info">
+                                <h4>Ahmet Yılmaz</h4>
+                                <span>Düzenli Bağışçı</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="stars">★★★★★</div>
+                            <p>"Burs verdiğim öğrenci bu yıl üniversiteyi bitirdi. Bu duyguyu tarif etmek zor, teşekkürler Hayır Eli!"</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">FK</div>
+                            <div class="author-info">
+                                <h4>Fatma Kaya</h4>
+                                <span>Eğitim Destekçisi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="stars">★★★★★</div>
+                            <p>"Kurban organizasyonlarına katıldım, yerinde gördüm. Profesyonel ve güvenilir bir ekip."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MÖ</div>
+                            <div class="author-info">
+                                <h4>Mehmet Özdemir</h4>
+                                <span>Gönüllü</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="section-badge">SSS</span>
+                    <h2 class="section-title">Sıkça Sorulan Sorular</h2>
+                </div>
+
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Bağışım güvende mi?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Evet, tüm ödemeleriniz Stripe altyapısı ile 256-bit SSL şifreleme kullanılarak işlenmektedir. Kart bilgileriniz sunucularımızda saklanmaz, doğrudan Stripe tarafından güvenli şekilde işlenir. PCI DSS uyumlu altyapımız ile en yüksek güvenlik standartlarını sağlıyoruz.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Bağışım nereye gidiyor?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Bağışınız seçtiğiniz kampanya veya proje alanına yönlendirilir. Her bağış için detaylı raporlama yapılır ve yıllık faaliyet raporlarımızda tüm harcamalar şeffaf şekilde paylaşılır. Dilediğiniz zaman bağışınızın kullanımı hakkında bilgi alabilirsiniz.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Vergi indirimi alabilir miyim?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Evet, derneğimiz resmi statüye sahiptir ve bağışlarınız vergi matrahından düşülebilir. Bağış sonrası e-posta adresinize gönderilen makbuz ile vergi indirimi başvurusunda bulunabilirsiniz.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Aylık bağışı nasıl iptal ederim?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Aylık düzenli bağışınızı dilediğiniz zaman iptal edebilirsiniz. Hesap ayarlarınızdan veya iletisim@hayireli.org adresine e-posta göndererek iptal talebinde bulunabilirsiniz. İptal işlemi 24 saat içinde gerçekleştirilir.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Hangi ödeme yöntemlerini kabul ediyorsunuz?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Visa, Mastercard, American Express ve diğer tüm kredi/banka kartlarını kabul ediyoruz. Ayrıca havale/EFT ile de bağış yapabilirsiniz. Stripe altyapımız sayesinde Apple Pay ve Google Pay ile de ödeme yapabilirsiniz.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Gönüllü nasıl olabilirim?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Gönüllü ekibimize katılmak için iletişim sayfamızdaki formu doldurabilir veya doğrudan ofislerimizi ziyaret edebilirsiniz. Yurt içi ve yurt dışı projelerimizde gönüllü olarak yer alabilirsiniz.</p>
                         </div>
                     </div>
                 </div>
@@ -214,58 +913,227 @@
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="contact">
+        <section id="contact" class="contact-section">
             <div class="container">
-                <h2>İletişim</h2>
-                <div class="contact-content">
+                <div class="contact-grid">
                     <div class="contact-info">
-                        <div class="contact-item">
-                            <span class="icon">📍</span>
-                            <div>
-                                <h4>Adres</h4>
-                                <p>İstanbul, Türkiye</p>
+                        <span class="section-badge">İletişim</span>
+                        <h2 class="section-title">Bizimle İletişime Geçin</h2>
+                        <p class="contact-description">
+                            Sorularınız, önerileriniz veya işbirliği talepleriniz için bize ulaşabilirsiniz.
+                        </p>
+
+                        <div class="contact-items">
+                            <div class="contact-item">
+                                <div class="contact-icon">📍</div>
+                                <div class="contact-text">
+                                    <h4>Adres</h4>
+                                    <p>Bağdat Caddesi No:123, Kadıköy<br>İstanbul, Türkiye</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">📧</div>
+                                <div class="contact-text">
+                                    <h4>E-posta</h4>
+                                    <p>iletisim@hayireli.org<br>destek@hayireli.org</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">📞</div>
+                                <div class="contact-text">
+                                    <h4>Telefon</h4>
+                                    <p>+90 (216) 555 00 00<br>+90 (530) 555 00 00</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">🕐</div>
+                                <div class="contact-text">
+                                    <h4>Çalışma Saatleri</h4>
+                                    <p>Pazartesi - Cumartesi<br>09:00 - 18:00</p>
+                                </div>
                             </div>
                         </div>
-                        <div class="contact-item">
-                            <span class="icon">📧</span>
-                            <div>
-                                <h4>E-posta</h4>
-                                <p>iletisim@hayirsever.org</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <span class="icon">📞</span>
-                            <div>
-                                <h4>Telefon</h4>
-                                <p>+90 (212) 555 00 00</p>
-                            </div>
+
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="Facebook">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Twitter">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Instagram">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2"/></svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="YouTube">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white"/></svg>
+                            </a>
+                            <a href="#" class="social-link whatsapp" aria-label="WhatsApp">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            </a>
                         </div>
                     </div>
+
+                    <div class="contact-form-wrapper">
+                        <form id="contactForm" class="contact-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="contactName">Ad Soyad *</label>
+                                    <input type="text" id="contactName" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="contactEmail">E-posta *</label>
+                                    <input type="email" id="contactEmail" class="form-input" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="contactSubject">Konu *</label>
+                                <select id="contactSubject" class="form-input" required>
+                                    <option value="">Seçiniz</option>
+                                    <option value="genel">Genel Bilgi</option>
+                                    <option value="bagis">Bağış Hakkında</option>
+                                    <option value="gonullu">Gönüllü Olmak</option>
+                                    <option value="isbirligi">İşbirliği Teklifi</option>
+                                    <option value="sikayet">Şikayet/Öneri</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="contactMessage">Mesajınız *</label>
+                                <textarea id="contactMessage" class="form-input" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg btn-block">
+                                <span>Mesaj Gönder</span>
+                                <span class="btn-icon">→</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Hayata Dokunmak İçin Bir Adım Atın</h2>
+                    <p>Her bağış, bir umut ışığıdır. Sizin desteğinizle daha fazla insana ulaşabiliriz.</p>
+                    <a href="#donate" class="btn btn-white btn-lg">
+                        <span class="btn-icon">💖</span>
+                        Hemen Bağış Yap
+                    </a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer>
+    <!-- Footer -->
+    <footer class="footer">
         <div class="container">
-            <p>&copy; 2024 Hayırsever Platformu. Tüm hakları saklıdır.</p>
-            <div class="social-links">
-                <a href="#" aria-label="Facebook">📘</a>
-                <a href="#" aria-label="Twitter">🐦</a>
-                <a href="#" aria-label="Instagram">📷</a>
-                <a href="#" aria-label="LinkedIn">💼</a>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon">🤲</span>
+                        <span class="logo-text">Hayır<span>Eli</span></span>
+                    </a>
+                    <p>2014'ten bu yana binlerce ihtiyaç sahibine umut oluyoruz. Şeffaflık ve güven ilkesiyle yardımlaşmayı yaygınlaştırıyoruz.</p>
+                    <div class="footer-badges">
+                        <div class="badge">
+                            <span>🔒</span>
+                            <span>SSL Güvenli</span>
+                        </div>
+                        <div class="badge">
+                            <span>✅</span>
+                            <span>Resmi Dernek</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Hızlı Linkler</h4>
+                    <ul>
+                        <li><a href="#home">Ana Sayfa</a></li>
+                        <li><a href="#campaigns">Kampanyalar</a></li>
+                        <li><a href="#projects">Projeler</a></li>
+                        <li><a href="#about">Hakkımızda</a></li>
+                        <li><a href="#contact">İletişim</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Yardım Alanları</h4>
+                    <ul>
+                        <li><a href="#donate">Eğitim Bursu</a></li>
+                        <li><a href="#donate">Sağlık Desteği</a></li>
+                        <li><a href="#donate">Gıda Yardımı</a></li>
+                        <li><a href="#donate">Su Kuyusu</a></li>
+                        <li><a href="#donate">Kurban</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Yasal</h4>
+                    <ul>
+                        <li><a href="#">Gizlilik Politikası</a></li>
+                        <li><a href="#">Kullanım Koşulları</a></li>
+                        <li><a href="#">KVKK Aydınlatma</a></li>
+                        <li><a href="#">Çerez Politikası</a></li>
+                        <li><a href="#">Faaliyet Raporları</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Hayır Eli Derneği. Tüm hakları saklıdır.</p>
+                <div class="payment-methods-footer">
+                    <span>Güvenli Ödeme:</span>
+                    <div class="payment-icons-small">
+                        <span title="Visa">💳</span>
+                        <span title="Stripe">stripe</span>
+                    </div>
+                </div>
             </div>
         </div>
     </footer>
 
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/905305550000" class="whatsapp-float" target="_blank" aria-label="WhatsApp ile iletişim">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="whatsapp-tooltip">Bize Yazın</span>
+    </a>
+
     <!-- Success Modal -->
     <div id="successModal" class="modal">
+        <div class="modal-overlay"></div>
         <div class="modal-content">
-            <span class="close">&times;</span>
-            <div class="success-icon">✓</div>
-            <h2>Teşekkür Ederiz!</h2>
-            <p>Bağışınız başarıyla alındı. Desteğiniz için minnettarız.</p>
-            <p>Onay e-postası kısa süre içinde adresinize gönderilecektir.</p>
+            <button class="modal-close" aria-label="Kapat">&times;</button>
+            <div class="modal-icon success">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+            </div>
+            <h2 class="modal-title">Teşekkür Ederiz!</h2>
+            <p class="modal-text">Bağışınız başarıyla alındı. Desteğiniz için çok teşekkür ederiz.</p>
+            <p class="modal-subtext">Bağış makbuzunuz e-posta adresinize gönderilecektir.</p>
+            <div class="modal-details" id="modalDetails"></div>
+            <button class="btn btn-primary btn-block modal-btn">Tamam</button>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="errorModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Kapat">&times;</button>
+            <div class="modal-icon error">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="15" y1="9" x2="9" y2="15"/>
+                    <line x1="9" y1="9" x2="15" y2="15"/>
+                </svg>
+            </div>
+            <h2 class="modal-title">Bir Hata Oluştu</h2>
+            <p class="modal-text" id="errorMessage">İşlem sırasında bir hata oluştu. Lütfen tekrar deneyin.</p>
+            <button class="btn btn-primary btn-block modal-btn">Tekrar Dene</button>
         </div>
     </div>
 
